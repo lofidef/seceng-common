@@ -177,7 +177,7 @@ class SecEngCharmBase(ops.CharmBase):
         debconf_selections: list[str] = []
 
         for name, secret_id in self.config.items():
-            option_type = self.meta.config.get(name)
+            option_type = self.model.metadata.config.get(name)
             if not option_type or option_type.type != 'secret':
                 continue
             if name not in all_secrets:
